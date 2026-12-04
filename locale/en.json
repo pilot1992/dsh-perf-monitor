@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Performance monitor",
+    "description": "A floating HUD with live CPU, GPU, memory, disk and network load, plus agent tools that probe the machine, snapshot the current load, and record a performance run into a p50/p95/p99 report. Full counter set on Windows; other platforms report CPU and memory totals only.",
+    "detail": "docs/DETAIL.md"
+  }
+}

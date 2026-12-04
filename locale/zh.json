@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "性能监视器",
+    "description": "悬浮窗实时显示 CPU、GPU、内存、磁盘和网络占用，另配一组 Agent 工具：探测机器、抓取现场快照、把一段测试过程录成带 p95 和进程排名的报告。Windows 上给完整计数器，其它平台只读 CPU/内存总量。",
+    "detail": "docs/DETAIL.md"
+  }
+}

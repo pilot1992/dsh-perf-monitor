@@ -1,0 +1,65 @@
+{
+  "name": "dsh-perf-monitor",
+  "version": "1.0.1",
+  "description": "Live CPU, GPU, memory, disk and network monitoring as a floating HUD, with agent tools that record a run into a percentile report.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "docs",
+    "test",
+    "client.js",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test test/plugin-test.mjs test/sampler-test.mjs test/idle-test.mjs"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.0-rc.2 <0.3.0-0"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "performance",
+    "monitor",
+    "cpu",
+    "gpu",
+    "memory",
+    "profiling",
+    "profiler",
+    "benchmark",
+    "mcp-alternative"
+  ],
+  "author": "pilot1992",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pilot1992/dsh-perf-monitor.git"
+  },
+  "homepage": "https://github.com/pilot1992/dsh-perf-monitor#readme",
+  "bugs": {
+    "url": "https://github.com/pilot1992/dsh-perf-monitor/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

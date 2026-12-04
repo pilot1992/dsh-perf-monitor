@@ -1,0 +1,5 @@
+# One host row: the sampling engine, the five perf tools, and the live HUD route.
+# The browser half is declared by this package's dsh.client section.
+- insert:
+    - id: perf-monitor
+      name: dsh-perf-monitor
