@@ -1,5 +1,7 @@
 # dsh-perf-monitor
 
+English | [简体中文](README.zh-CN.md)
+
 A performance recorder an agent can drive: a floating HUD shows live CPU, GPU,
 memory, disk and network load, and five tools let the model open a recording
 around a build or a playtest and hand back a p50/p95/p99 report with per-process
@@ -173,7 +175,7 @@ report is written under the DSH home directory.
 - `lib/report.js` — percentiles, process ranking, `summary.json` / CSV writing.
 - `lib/probe.js` — machine profile (via `scripts/probe.ps1`) and formatters.
 - `client.js` — browser half: the floating HUD (`shell.overlay`).
-- `docs/DETAIL.md` — the plugin's detail page: metric sources and tuning.
+- `docs/DETAIL.md` — the plugin's detail page: metric sources and tuning (currently written in Simplified Chinese).
 
 ## Development
 
