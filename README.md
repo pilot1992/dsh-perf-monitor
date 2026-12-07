@@ -71,23 +71,18 @@ What the model calls, in order:
 
 ```text
 perf_probe
-→ 性能采样环境可用。
-  机器：… CPU：AMD Ryzen 9 5950X（16 核 / 32 线程 @ 3.40GHz） 内存：63.9 GB
+→ 性能采样环境可用。机器：… CPU：AMD Ryzen 9 5950X（16 核 / 32 线程 @ 3.40GHz） 内存：63.9 GB
   GPU：NVIDIA GeForce RTX 4080  采样器：CPU ok，GPU live，进程 live
 
 perf_record_start  { label: "vite build --profile", process: "node", interval_ms: 500 }
-→ 已开始性能记录 “vite build --profile”（id: perf-20261204-161500-1）。
-  采样间隔 500ms，锁定进程 “node”。
-  报告会写到：<DSH_HOME>\perf
+→ 已开始性能记录 “vite build --profile”（id: perf-20261204-161500-1）。采样间隔 500ms，锁定进程 “node”。报告会写到：<DSH_HOME>\perf
 
 … the build runs; the agent watches its own output …
 
 perf_record_stop
 → 性能记录 “vite build --profile”（38 个样本 / 19s / 每 500ms 一次）
-  CPU：42.1% 平均，95.3% p95，100.0% 峰值
-  内存：61.4% 平均（39.2 GB），峰值 41.8 GB
-  磁盘：读 12.4 MB/s，写 88.1 MB/s（平均）
-  目标进程 “node”：CPU 88.0% 平均 / 100.0% 峰值；内存 3.1 GB 平均 / 4.4 GB 峰值
+  CPU：42.1% 平均，95.3% p95，100.0% 峰值内存：61.4% 平均（39.2 GB），峰值 41.8 GB
+  磁盘：读 12.4 MB/s，写 88.1 MB/s（平均）目标进程 “node”：CPU 88.0% 平均 / 100.0% 峰值；内存 3.1 GB 平均 / 4.4 GB 峰值
   CPU 占用最高的进程：
     node：84.1% 平均 / 100.0% 峰值，内存 3.0 GB
     …
@@ -103,7 +98,7 @@ runs can be diffed or charted outside DSH.
 ## Tools
 
 | Tool | What it does | Key parameters |
-|---|---|---|
+| --- | --- | --- |
 | `perf_probe` | Machine profile (CPU model, cores, memory, GPU adapters, OS) plus a live check that the CPU/GPU/process counters really produce data. Cached 5 minutes. | `refresh` (boolean) |
 | `perf_snapshot` | One observation window over the last samples: mean, p95 and peak for CPU and GPU, mean and peak memory, mean disk and network rates, plus the busiest processes. | `window_ms` (300–30000, default 2000), `top` (1–25, default 8), `process` (name substring or PID), `fresh` (default true — rebuild the instance list) |
 | `perf_record_start` | Opens a recording that samples in the background and holds the sampler open. | `label`, `process`, `interval_ms` (500–10000, default 1000), `duration_ms` (0–14400000, default 0 = until stopped), `output` |
@@ -124,7 +119,7 @@ There is no plugin config schema; the sampling cadence is read from environment
 variables when the sampler starts, and the report location is a tool argument.
 
 | Key | Default | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `DSH_PERF_TICK_MS` | `1000` | CPU and memory sampling interval (in-process `os` calls). |
 | `DSH_PERF_PROCESS_MS` | `2000` | Interval of the process/disk/network `typeperf` query (whole seconds; this is the most expensive family). |
 | `DSH_PERF_GPU_MS` | `2000` | Interval of the GPU engine query. |
@@ -220,16 +215,12 @@ MIT — see [LICENSE](LICENSE).
 ## 中文速览
 
 **dsh-perf-monitor** 是 DeepSeek Harness 的性能监视器：右下角一个可拖动的悬浮窗显示
-CPU / GPU / 内存 / 磁盘 / 网络，同时给 agent 五个工具，让它能**自己开一段记录、跑完被测的东西、
-再交一份带 p50/p95/p99 和进程排名的报告**。同类工具多数只回答「现在占用多少」，这个补上了
-「跑一段再对比」的那一半。
+CPU / GPU / 内存 / 磁盘 / 网络，同时给 agent 五个工具，让它能**自己开一段记录、跑完被测的东西、再交一份带 p50/p95/p99 和进程排名的报告**。同类工具多数只回答「现在占用多少」，这个补上了「跑一段再对比」的那一半。
 
 安装：`plugin_manager action=install_bundle target=<克隆目录>`，或在 **Plugins → Add plugin**
 里选目录。前置条件：Node ≥ 22、DSH ≥ 0.2.0-rc.2；完整计数器只在 Windows 上可用。
 
 最常用的一条链路：`perf_probe` → `perf_record_start {label, process}` → 跑构建/游戏/压测 →
-`perf_record_stop`。报告默认写到 `$DSH_HOME/perf/<标签>-<id>/`（`DSH_HOME` 未设置时是 `~/.dsh`），
-里面有 `summary.json`、`samples.csv`、`processes.csv`；想换位置给 `output`。
+`perf_record_stop`。报告默认写到 `$DSH_HOME/perf/<标签>-<id>/`（`DSH_HOME` 未设置时是 `~/.dsh`），里面有 `summary.json`、`samples.csv`、`processes.csv`；想换位置给 `output`。
 
-注意：非 Windows 只读 CPU/内存总量，进程与 GPU 为空；录制期间不会重建进程清单，被测程序要
-在开始记录前就启动；最多同时 4 段记录、单段最长 4 小时；采样间隔可用 `DSH_PERF_*` 环境变量调。
+注意：非 Windows 只读 CPU/内存总量，进程与 GPU 为空；录制期间不会重建进程清单，被测程序要在开始记录前就启动；最多同时 4 段记录、单段最长 4 小时；采样间隔可用 `DSH_PERF_*` 环境变量调。

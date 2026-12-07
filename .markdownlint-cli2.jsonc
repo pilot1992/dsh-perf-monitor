@@ -1,0 +1,8 @@
+{
+  // MD013 (line length) is off on purpose: table rows and single-line
+  // paragraphs are long so the rendered text has no stray line breaks.
+  "config": {
+    "MD013": false
+  },
+  "globs": ["**/*.md", "!node_modules/**"]
+}
